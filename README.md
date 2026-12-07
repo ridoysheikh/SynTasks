@@ -54,6 +54,12 @@ Until it's on PyPI, install from a [GitHub release](https://github.com/ridoyshei
 pip install "syntasks @ https://github.com/ridoysheikh/syntasks/releases/download/v0.2.0/syntasks-0.2.0-py3-none-any.whl"
 ```
 
+Or always the newest release (pin a version in real projects):
+
+```bash
+pip install --upgrade "syntasks @ https://github.com/ridoysheikh/syntasks/releases/latest/download/syntasks.tar.gz"
+```
+
 ## In five minutes
 
 ```python

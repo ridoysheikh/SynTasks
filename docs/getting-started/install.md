@@ -13,6 +13,12 @@ Until it's on PyPI, install a release from GitHub:
 pip install "syntasks @ https://github.com/ridoysheikh/syntasks/releases/download/v0.2.0/syntasks-0.2.0-py3-none-any.whl"
 ```
 
+Or always the newest release (pin a version in real projects):
+
+```bash
+pip install --upgrade "syntasks @ https://github.com/ridoysheikh/syntasks/releases/latest/download/syntasks.tar.gz"
+```
+
 ## Optional extras
 
 | Extra | Installs | For |
