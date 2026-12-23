@@ -441,31 +441,9 @@ class Redis:
         :return: ``[(stream, [(entry_id, fields), ...]), ...]``.
         """
         args: list[EncodableT] = ["XREADGROUP", "GROUP", group, consumer]
-        if count is not None:
-            args += ["COUNT", count]
-        if block is not None:
-            args += ["BLOCK", block]
-        if noack:
-            args.append("NOACK")
-        args.append("STREAMS")
-        args += list(streams.keys())
-        args += list(streams.values())
-        timeout: float | None = -1
-        if block is not None:
-            timeout = None if block == 0 else block / 1000 + _BLOCKING_GRACE
-        reply = await self.execute(*args, timeout=timeout)
-        if reply is None:
-            return []
-        return [
-            (
-                stream,
-                [
-                    (entry_id, _pairs_to_dict(fields) if fields else {})
-                    for entry_id, fields in entries
-                ],
-            )
-            for stream, entries in reply
-        ]
+        return await self._read_streams(
+            args, streams, count=count, block=block, noack=noack
+        )
 
     async def xack(self, key: EncodableT, group: EncodableT, *ids: EncodableT) -> int:
         """Acknowledge entries of a consumer group."""
@@ -592,11 +570,23 @@ class Redis:
         :param block: milliseconds to wait; None doesn't block.
         :return: ``[(stream, [(entry_id, fields), ...]), ...]``.
         """
-        args: list[EncodableT] = ["XREAD"]
+        return await self._read_streams(["XREAD"], streams, count=count, block=block)
+
+    async def _read_streams(
+        self,
+        args: list[EncodableT],
+        streams: dict[Any, Any],
+        *,
+        count: int | None,
+        block: int | None,
+        noack: bool = False,
+    ) -> list[tuple[bytes, list[tuple[bytes, dict[bytes, bytes]]]]]:
         if count is not None:
             args += ["COUNT", count]
         if block is not None:
             args += ["BLOCK", block]
+        if noack:
+            args.append("NOACK")
         args.append("STREAMS")
         args += list(streams.keys())
         args += list(streams.values())
