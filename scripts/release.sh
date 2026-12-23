@@ -116,9 +116,11 @@ assert syntasks.__file__.startswith('$smoke'), syntasks.__file__
   || die "the installed wheel's syntasks command fails"
 echo "ok: syntasks $PYV installs alone and runs"
 
-# Release notes: the CHANGELOG section, then how to install.
+# Release notes: the CHANGELOG section, then how to install. Relative links don't
+# work on a release page, so they become links to the files of this tag.
 notes=$(mktemp)
-awk -v v="$V" 'index($0, "## [" v "]") == 1 {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > "$notes"
+awk -v v="$V" 'index($0, "## [" v "]") == 1 {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md \
+  | sed -E "s~\]\(#~](CHANGELOG.md#~g; s~\]\((\./)?([^):]+)\)~](https://github.com/$REPO/blob/$TAG/\2)~g" > "$notes"
 cat >> "$notes" <<EOF
 
 ## Install
