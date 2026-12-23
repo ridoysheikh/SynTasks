@@ -288,12 +288,8 @@ class Receiver:
         parse_params(signature, self.task_hints.get(message.task_name) or {}, message)
 
         dep_ctx = None
-        # Kwargs are defined in another variable,
-        # because we want to update them with
-        # kwargs resolved by dependency injector.
         kwargs = {}
         if dependency_graph:
-            # Create a context for dependency resolving.
             broker_ctx = self.broker.custom_dependency_context
             broker_ctx.update(
                 {
@@ -305,9 +301,7 @@ class Receiver:
                 broker_ctx,
                 self.broker.dependency_overrides or None,
             )
-            # Resolve all function's dependencies.
 
-        # Start a timer.
         start_time = time()
 
         check_coroutine_func = (
@@ -316,25 +310,17 @@ class Receiver:
             else inspect.iscoroutinefunction
         )
         try:
-            # We put kwargs resolving here,
-            # to be able to catch any exception (for example ),
-            # that happen while resolving dependencies.
+            # Inside the try, so an error in a dependency fails the task.
             if dep_ctx:
                 kwargs = await dep_ctx.resolve_kwargs()
-            # We update kwargs with kwargs from network.
             kwargs.update(message.kwargs)
             is_coroutine = True
-            # If the function is a coroutine, we await it.
             if check_coroutine_func(target):
                 target_future = target(*message.args, **kwargs)
             else:
                 is_coroutine = False
                 if self.is_process_pool:
-                    # For ProcessPoolExecutor, we can't use ctx.run because it contains
-                    # a reference to contextvars.Context which cannot be pickled.
-                    # Instead, we call the target function directly in the executor.
-                    # Each worker process starts with its own context, so we don't need
-                    # to preserve the parent context.
+                    # A contextvars.Context cannot be pickled, so no ctx.run here.
                     target_future = loop.run_in_executor(
                         self.executor,
                         _execute_sync_task_in_executor,
@@ -343,7 +329,6 @@ class Receiver:
                         kwargs,
                     )
                 else:
-                    # For ThreadPoolExecutor, we can use ctx.run with functools.partial
                     ctx = contextvars.copy_context()
                     func = functools.partial(target, *message.args, **kwargs)
                     target_future = loop.run_in_executor(
@@ -377,7 +362,6 @@ class Receiver:
         except BaseException as exc:
             found_exception = exc
             logger.exception("Exception found while executing function.")
-        # Stop the timer.
         execution_time = time() - start_time
         if dep_ctx:
             args = (None, None, None)
@@ -389,7 +373,6 @@ class Receiver:
                 )
             await dep_ctx.close(*args)
 
-        # Assemble result.
         result: SynTasksResult[Any] = SynTasksResult(
             is_err=found_exception is not None,
             log=None,
@@ -398,7 +381,6 @@ class Receiver:
             error=found_exception,
             labels=message.labels,
         )
-        # If exception is found we execute middlewares.
         if found_exception is not None:
             for middleware in reversed(self.broker.middlewares):
                 if middleware.__class__.on_error != SynTasksMiddleware.on_error:
@@ -697,12 +679,7 @@ class Receiver:
                 )
                 tasks.add(started_callback.task)
 
-                # We want the task to remove itself from the set when it's done.
-                #
-                # Because if we won't save it anywhere,
-                # python's GC can silently cancel task
-                # and this behaviour considered to be a Hisenbug.
-                # https://textual.textualize.io/blog/2023/02/11/the-heisenbug-lurking-in-your-async-code/
+                # The set keeps the task from being garbage-collected while it runs.
                 started_callback.task.add_done_callback(
                     functools.partial(
                         self._on_callback_done,

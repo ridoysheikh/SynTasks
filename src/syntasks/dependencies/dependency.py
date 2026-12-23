@@ -101,7 +101,7 @@ def Depends(
     """
     Constructs a dependency.
 
-    This function returns TaskiqDepends
+    This function returns Dependency
     and needed for typehinting.
 
     :param dependency: function to run as a dependency.
@@ -109,7 +109,7 @@ def Depends(
         can use previously calculated dependencies.
     :param kwargs: optional keyword arguments to the dependency.
         May be used to parametrize dependencies.
-    :return: TaskiqDepends instance.
+    :return: Dependency instance.
     """
     return Dependency(
         dependency=dependency,

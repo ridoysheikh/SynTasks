@@ -27,7 +27,6 @@ def _parse_arg(
         return
     logger.debug("Trying to parse %s as %s", param_name, annot)
     try:
-        # trying to parse found value as in type annotation.
         message.args[argnum] = convert(value, annot)
     except (ValueError, RuntimeError) as exc:
         logger.warning(
@@ -52,7 +51,6 @@ def _parse_kwarg(param_name: str, annot: Any, message: SynTasksMessage) -> None:
         return
     logger.debug("Trying to parse %s as %s", param_name, annot)
     try:
-        # trying to parse found value as in type annotation.
         message.kwargs[param_name] = convert(value, annot)
     except (ValueError, RuntimeError) as exc:
         logger.warning(
@@ -110,9 +108,7 @@ def parse_params(
     if signature is None:
         return
     argnum = -1
-    # Iterate over function's params.
     for param_name, param in signature.parameters.items():
-        # If parameter doesn't have an annotation.
         annot = type_hints.get(param_name)
         if param.kind in (
             inspect.Parameter.POSITIONAL_ONLY,
@@ -124,7 +120,6 @@ def parse_params(
             if annot is None:
                 continue
             if argnum < len(message.args):
-                # This parameter was passed positionally.
                 _parse_arg(param_name, annot, argnum, message)
             else:
                 # The parameter was passed as a kwarg or not at all.
@@ -136,7 +131,6 @@ def parse_params(
             for i in range(argnum + 1, len(message.args)):
                 _parse_arg(param_name, annot, i, message)
         else:
-            # KEYWORD_ONLY and VAR_KEYWORD parameters are matched by name.
             if annot is None or param.kind == inspect.Parameter.VAR_KEYWORD:
                 continue
             _parse_kwarg(param_name, annot, message)

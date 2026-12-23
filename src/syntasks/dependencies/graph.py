@@ -237,7 +237,7 @@ class DependencyGraph:
                 sign = inspect.signature(origin, **signature_kwargs)  # type: ignore
 
             # Now we need to iterate over parameters, to
-            # find all parameters, that have TaskiqDepends as it's
+            # find all parameters, that have Dependency as it's
             # default vaule.
             for param_name, param in sign.parameters.items():
                 default_value = param.default
@@ -270,11 +270,11 @@ class DependencyGraph:
                     )
 
                 # We check, that default value is an instance of
-                # TaskiqDepends.
+                # Dependency.
                 if not isinstance(default_value, Dependency):
                     continue
                 # If user haven't set the dependency,
-                # using TaskiqDepends constructor,
+                # using Dependency constructor,
                 # we need to find variable's type hint.
                 if default_value.dependency is None:
                     if hints.get(param_name) is None:
@@ -299,7 +299,7 @@ class DependencyGraph:
                     # user supplied function.
                     dependency_func = default_value.dependency
 
-                # Now we construct new TaskiqDepends instance
+                # Now we construct new Dependency instance
                 # with correct dependency function and cache.
                 dep_obj = Dependency(
                     dependency_func,

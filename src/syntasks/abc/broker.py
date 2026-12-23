@@ -95,9 +95,6 @@ class AsyncBroker(ABC):
         self.formatter: SynTasksFormatter = ProxyFormatter(self)
         self.id_generator = task_id_generator
         self.local_task_registry: dict[str, AsyncSynTasksDecoratedTask[Any, Any]] = {}
-        # Every event has a list of handlers.
-        # Every handler is a function which takes state as a first argument.
-        # And handler can be either sync or async.
         self.event_handlers: defaultdict[
             SynTasksEvents,
             list[Callable[[SynTasksState], Awaitable[None] | None]],
@@ -105,9 +102,7 @@ class AsyncBroker(ABC):
         self.state = SynTasksState()
         self.custom_dependency_context: dict[Any, Any] = {}
         self.dependency_overrides: dict[Any, Any] = {}
-        # True only if broker runs in worker process.
         self.is_worker_process = False
-        # True only if broker runs in scheduler process.
         self.is_scheduler_process = False
 
     def find_task(self, task_name: str) -> AsyncSynTasksDecoratedTask[Any, Any] | None:
@@ -202,7 +197,6 @@ class AsyncBroker(ABC):
         if self.is_worker_process:
             event = SynTasksEvents.WORKER_SHUTDOWN
 
-        # Call all shutdown events.
         for handler in self.event_handlers[event]:
             await maybe_awaitable(handler(self.state))
 
@@ -317,8 +311,7 @@ class AsyncBroker(ABC):
             return inner
 
         if callable(task_name):
-            # This is an edge case,
-            # when decorator called without parameters.
+            # Used as @broker.task, without parentheses.
             return make_decorated_task(
                 inner_labels=labels or {},
             )(task_name)

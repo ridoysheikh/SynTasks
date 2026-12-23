@@ -42,9 +42,7 @@ class ConversionError(ValueError):
     """Raised when a value cannot be converted to the requested type."""
 
 
-# --------------------------------------------------------------------------
 # Durations (ISO 8601), compatible with the format pydantic produces.
-# --------------------------------------------------------------------------
 
 _DURATION_RE = re.compile(
     r"^(?P<sign>[-+]?)P"
@@ -137,9 +135,7 @@ def parse_duration(value: Any) -> dt.timedelta:
     raise ConversionError(f"Invalid duration: {value!r}")
 
 
-# --------------------------------------------------------------------------
 # Python -> plain data
-# --------------------------------------------------------------------------
 
 
 def _is_model_instance(value: Any) -> bool:
@@ -184,9 +180,7 @@ def to_jsonable(value: Any) -> Any:  # noqa: C901, PLR0911
     return value
 
 
-# --------------------------------------------------------------------------
 # Plain data -> Python
-# --------------------------------------------------------------------------
 
 _TRUE = {"true", "t", "yes", "y", "on", "1"}
 _FALSE = {"false", "f", "no", "n", "off", "0"}

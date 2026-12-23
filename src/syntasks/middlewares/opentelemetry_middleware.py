@@ -62,11 +62,9 @@ def set_attributes_from_context(span: Span, context: dict[str, Any]) -> None:
     for key in SYNTASKS_CONTEXT_ATTRIBUTES:
         value = context.get(key)
 
-        # Skip this key if it is not set
         if value is None:
             continue
 
-        # Skip `retries` if it's value is `0`
         if key == "_retries" and value == "0":
             continue
 
@@ -116,7 +114,6 @@ def detach_context(message: SynTasksMessage, is_publish: bool = False) -> None:
     if span_dict is None:
         return
 
-    # See note in `attach_context` for key info
     span_dict.pop((message.task_id, is_publish), None)
 
 
@@ -129,7 +126,6 @@ def retrieve_context(
     if span_dict is None:
         return None
 
-    # See note in `attach_context` for key info
     return span_dict.get((message.task_id, is_publish), None)
 
 
@@ -164,32 +160,26 @@ class OpenTelemetryMiddleware(SynTasksMiddleware):
             if meter is None
             else meter
         )
-        # Create metrics
-        # 1- Number of tasks sent. Producer (Counter)
         self.n_tasks_sent_counter = self._meter.create_counter(
             name="tasks_sent",
             unit="1",
             description="Number of tasks sent from the producer side",
         )
-        # 2- Number of errors by task name. consumer (Counter)
         self.n_errors_counter = self._meter.create_counter(
             name="task_errors",
             unit="1",
             description="Number of errors raised",
         )
-        # 3- Number of task successes. consumer (Counter)
         self.n_success_counter = self._meter.create_counter(
             name="task_success",
             unit="1",
             description="Number of tasks completed successfully",
         )
-        # 4- Task execution time. consumer (Histogram)
         self.execution_time_hist = self._meter.create_histogram(
             "task_execution_time",
             unit="s",
             description="Time to finish executing tasks",
         )
-        # 5- Task wait time. both (Histogram)
         self.task_wait_time = self._meter.create_histogram(
             "task_wait_time",
             unit="s",
@@ -197,14 +187,12 @@ class OpenTelemetryMiddleware(SynTasksMiddleware):
         )
         # current metrics to watch for in workers: CPU and memory utilization
         self._process = psutil.Process()
-        # 6- CPU utilization
         self.worker_cpu_utilization = self._meter.create_observable_gauge(
             "worker_cpu_utilization",
             callbacks=[self._observe_cpu],
             unit="%",
             description="Worker CPU utilization percentage. Only for worker processes",
         )
-        # 7- Memory utilization
         self.worker_memory_utilization = self._meter.create_observable_gauge(
             "worker_memory_utilization",
             callbacks=[self._observe_memory],
@@ -212,7 +200,6 @@ class OpenTelemetryMiddleware(SynTasksMiddleware):
             description="Worker memory utilization in bytes. Only for worker processes",
         )
 
-        # 8- Number of tasks executing
         self.number_of_broker_active_tasks = self._meter.create_up_down_counter(
             "worker_active_tasks",
             unit="1",

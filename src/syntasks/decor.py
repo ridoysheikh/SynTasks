@@ -60,24 +60,8 @@ class AsyncSynTasksDecoratedTask(Generic[_FuncParams, _ReturnType]):
         # Limits of runtime copies, if @app.schedule(runtime=...) allows them.
         self.declared_runtime: Any = None
 
-        # This is a hack to make ProcessPoolExecutor work
-        # with decorated functions.
-        #
-        # The problem is that when we decorate a function
-        # it becomes a new class. This class has the same
-        # name as the original function.
-        #
-        # When receiver sends original function to another
-        # process, it will have the same name as the decorated
-        # class. This will cause an error, because ProcessPoolExecutor
-        # uses `__name__` and `__qualname__` attributes to
-        # import functions from other processes and then it verifies
-        # that the function is the same as the original one.
-        #
-        # This hack renames the original function and injects
-        # it back to the module where it was defined.
-        # This way ProcessPoolExecutor will be able to import
-        # the function by it's name and verify its correctness.
+        # ProcessPoolExecutor pickles a function by name, and that name now points
+        # to this object. Keep the function importable under a name of its own.
         new_name = f"{original_func.__name__}__syntasks_original"
         self.original_func.__name__ = new_name
         if hasattr(self.original_func, "__qualname__"):
