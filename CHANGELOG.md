@@ -2,6 +2,18 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org); until 1.0, minor versions may contain breaking changes, and each entry says how to upgrade.
 
+## [0.2.1]
+
+A maintenance release: nothing changes in how SynTasks behaves, and there is nothing to do when upgrading from 0.2.0.
+
+### Changed
+
+- Internal cleanup: the retry middlewares, Redis stream reads, wait timeouts and default settings each have one implementation instead of several copies.
+
+### Added
+
+- **[Internals](docs/development/internals.md)**, a docs page for contributors with the Redis key layout and the rules the code relies on.
+
 ## [0.2.0]
 
 ### Changed (breaking)
