@@ -21,5 +21,8 @@ dump.rdb
 # Private planning notes and ideas (not published)
 plan/
 
+# Local instructions for Claude Code
+CLAUDE.md
+
 # Plan execution scratch
 .superpowers/
