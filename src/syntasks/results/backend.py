@@ -9,6 +9,7 @@ from syntasks.depends.progress_tracker import TaskProgress
 from syntasks.exceptions import ResultTooLargeError
 from syntasks.redis.result_backend import RedisResultBackend
 from syntasks.result import SynTasksResult
+from syntasks.utils import next_block_ms
 
 if TYPE_CHECKING:  # pragma: no cover
     from syntasks.app import SynTasks
@@ -107,12 +108,10 @@ class AppResultBackend(RedisResultBackend[Any]):
         deadline = None if timeout is None else loop.time() + timeout
         cursors = {self.progress_stream(task_id): "0", self.done_key(task_id): "0"}
         while True:
-            block = 1000
-            if deadline is not None:
-                left = deadline - loop.time()
-                if left <= 0:
-                    return
-                block = max(min(block, int(left * 1000)), 1)
+            left = None if deadline is None else deadline - loop.time()
+            block = next_block_ms(left)
+            if not block:
+                return
             batches = await self.redis.xread(cursors, count=100, block=block)
             finished = False
             for raw_key, entries in batches:

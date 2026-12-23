@@ -24,6 +24,7 @@ from types import TracebackType
 from typing import TYPE_CHECKING, Any, Self
 
 from syntasks.redis.errors import RedisError
+from syntasks.utils import next_block_ms
 
 if TYPE_CHECKING:  # pragma: no cover
     from syntasks.app import SynTasks
@@ -273,12 +274,10 @@ class LogManager:
         deadline = None if timeout is None else time.monotonic() + timeout
         while True:
             if follow:
-                block = 1000
-                if deadline is not None:
-                    left = deadline - time.monotonic()
-                    if left <= 0:
-                        return
-                    block = max(min(block, int(left * 1000)), 1)
+                left = None if deadline is None else deadline - time.monotonic()
+                block = next_block_ms(left)
+                if not block:
+                    return
                 batches = await self.app.redis.xread(
                     {key: last},
                     count=500,

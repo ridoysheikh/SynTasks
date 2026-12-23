@@ -8,6 +8,19 @@ from typing import Any, TypeVar, Union
 _T = TypeVar("_T")
 
 
+def next_block_ms(left: float | None, longest: int = 1000) -> int:
+    """
+    How long the next blocking read of a wait loop may take.
+
+    :param left: seconds until the deadline, None without one.
+    :param longest: most milliseconds per read.
+    :return: milliseconds, 0 when the time is up.
+    """
+    if left is None:
+        return longest
+    return max(min(longest, int(left * 1000)), 1) if left > 0 else 0
+
+
 async def maybe_awaitable(
     possible_coroutine: Union[
         _T,

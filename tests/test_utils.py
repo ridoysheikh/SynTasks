@@ -5,7 +5,7 @@ from typing import cast
 
 import pytest
 
-from syntasks.utils import maybe_awaitable, merge_async_iterables
+from syntasks.utils import maybe_awaitable, merge_async_iterables, next_block_ms
 
 
 async def test_maybe_awaitable_coroutine() -> None:
@@ -81,3 +81,11 @@ async def test_merge_async_iterables_closes_inner_iterables() -> None:
     await merged.aclose()
 
     assert sorted(closed) == ["first", "second"]
+
+
+@pytest.mark.parametrize(
+    ("left", "expected"),
+    [(None, 1000), (5.0, 1000), (0.25, 250), (0.0001, 1), (0.0, 0), (-1.0, 0)],
+)
+def test_next_block_ms(left: float | None, expected: int) -> None:
+    assert next_block_ms(left) == expected

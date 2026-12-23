@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Any
 from syntasks.exceptions import SynTasksResultTimeoutError
 from syntasks.result import SynTasksResult
 from syntasks.task import AsyncSynTasksTask
+from syntasks.utils import next_block_ms
 
 if TYPE_CHECKING:  # pragma: no cover
     from syntasks.app import SynTasks
@@ -90,12 +91,10 @@ class TaskGroup:
         cursor = "0"
         key = backend.group_key(self.id)
         while remaining:
-            block = 1000
-            if deadline is not None:
-                left = deadline - loop.time()
-                if left <= 0:
-                    raise SynTasksResultTimeoutError(timeout=timeout)
-                block = max(min(block, int(left * 1000)), 1)
+            left = None if deadline is None else deadline - loop.time()
+            block = next_block_ms(left)
+            if not block:
+                raise SynTasksResultTimeoutError(timeout=timeout)
             batches = await backend.redis.xread({key: cursor}, count=500, block=block)
             for _, entries in batches:
                 for entry_id, fields in entries:
