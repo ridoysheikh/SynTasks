@@ -9,6 +9,8 @@ Every setting is a dataclass field. Field metadata says how to parse it
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
+from syntasks.defaults import REDIS_URL
+
 __all__ = [
     "AppConfig",
     "ChannelsConfig",
@@ -81,7 +83,7 @@ class SentinelConfig:
 class RedisConfig:
     """``[redis]``."""
 
-    url: str = setting("redis://localhost:6379/0", doc="Redis URL.")
+    url: str = setting(REDIS_URL, doc="Redis URL.")
     pool_size: int = setting(50, doc="Connections per process.")
     connect_timeout: float = setting(5.0, unit="duration", doc="Connect timeout.")
     socket_timeout: float | None = setting(

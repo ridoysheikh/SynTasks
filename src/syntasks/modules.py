@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING, Any
 from syntasks.config.loader import ConfigError, build
 from syntasks.config.schema import QueueConfig
 from syntasks.decor import AsyncSynTasksDecoratedTask, build_decorated_task
+from syntasks.defaults import FEED_KEEP_LAST
 from syntasks.exceptions import SynTasksError
 from syntasks.options import OptionLayer, parse_layer
 from syntasks.scheduler.recurrence import Recurrence, ScheduleDecl
@@ -321,7 +322,7 @@ class Declarations:
         *,
         every: Any = None,
         linger: Any = "30s",
-        keep_last: Any = "7d",
+        keep_last: Any = FEED_KEEP_LAST,
         shards: int = 1,
         concurrency: int = 20,
         normalize: Callable[[str], str] | None = None,

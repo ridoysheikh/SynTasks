@@ -52,6 +52,7 @@ from typing import TYPE_CHECKING, Any
 from syntasks.channels.channel import Channel, ChannelFencedError
 from syntasks.channels.watch import Watch, WatchError
 from syntasks.config.loader import ConfigError
+from syntasks.defaults import FEED_KEEP_LAST
 from syntasks.redis.errors import RedisError
 from syntasks.units import parse_duration
 
@@ -117,12 +118,12 @@ def build_spec(
     kind: str,
     func: Callable[..., Awaitable[Any]],
     *,
-    every: Any = None,
-    linger: Any = "30s",
-    keep_last: Any = "7d",
-    shards: int = 1,
-    concurrency: int = 20,
-    normalize: Callable[[str], str] | None = None,
+    every: Any,
+    linger: Any,
+    keep_last: Any,
+    shards: int,
+    concurrency: int,
+    normalize: Callable[[str], str] | None,
 ) -> FeedSpec:
     """
     Check a feed declaration.
@@ -440,7 +441,7 @@ class FeedManager:
         :param data: JSON data.
         """
         spec = self.specs.get(kind)
-        keep = int((spec.keep_last if spec else 7 * 86400.0) * 1000)
+        keep = int((spec.keep_last if spec else parse_duration(FEED_KEEP_LAST)) * 1000)
         name = f"{kind}:{key}"
         channels = self.app.channels
         await channels.publish(name, data, kind="snapshot", sender=f"feed:{kind}")

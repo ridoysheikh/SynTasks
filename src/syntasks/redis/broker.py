@@ -10,6 +10,7 @@ from typing import Any
 
 from syntasks.abc.broker import AsyncBroker
 from syntasks.acks import AckableMessage
+from syntasks.defaults import REDIS_URL
 from syntasks.message import BrokerMessage
 from syntasks.redis.client import Redis
 from syntasks.redis.errors import RETRYABLE_ERRORS, RedisError
@@ -17,7 +18,6 @@ from syntasks.redis.pool import DEFAULT_MAX_CONNECTIONS
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_URL = "redis://localhost:6379"
 _MAX_BACKOFF = 5.0
 
 # Moves due delayed messages to the queue, atomically.
@@ -88,7 +88,7 @@ class BaseRedisBroker(AsyncBroker):
 
     def __init__(
         self,
-        url: str = DEFAULT_URL,
+        url: str = REDIS_URL,
         *,
         queue_name: str = "syntasks",
         client: Redis | None = None,
@@ -186,7 +186,7 @@ class RedisListBroker(_DelayedMixin):
 
     def __init__(
         self,
-        url: str = DEFAULT_URL,
+        url: str = REDIS_URL,
         *,
         queue_name: str = "syntasks",
         poll_timeout: float = 1.0,
@@ -262,7 +262,7 @@ class RedisStreamBroker(_DelayedMixin):
 
     def __init__(
         self,
-        url: str = DEFAULT_URL,
+        url: str = REDIS_URL,
         *,
         queue_name: str = "syntasks",
         consumer_group_name: str = "syntasks",

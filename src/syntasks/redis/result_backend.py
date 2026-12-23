@@ -4,9 +4,10 @@ from typing import Any, TypeVar
 
 from syntasks.abc.result_backend import AsyncResultBackend
 from syntasks.abc.serializer import SynTasksSerializer
+from syntasks.defaults import REDIS_URL
 from syntasks.depends.progress_tracker import TaskProgress
 from syntasks.exceptions import ResultIsMissingError
-from syntasks.redis.broker import DEFAULT_URL, make_client
+from syntasks.redis.broker import make_client
 from syntasks.redis.client import Redis
 from syntasks.result import SynTasksResult
 from syntasks.serializers import JSONSerializer
@@ -24,7 +25,7 @@ class RedisResultBackend(AsyncResultBackend[_ReturnType]):
 
     def __init__(
         self,
-        url: str = DEFAULT_URL,
+        url: str = REDIS_URL,
         *,
         keep_results: bool = True,
         result_ex_time: int | None = None,
