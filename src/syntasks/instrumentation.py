@@ -1,38 +1,4 @@
-"""
-Instrument `syntasks`_ to trace SynTasks applications.
-
-.. _syntasks: https://pypi.org/project/syntasks/
-
-Usage
------
-
-* Run instrumented task
-
-.. code:: python
-
-    import asyncio
-
-    from syntasks import InMemoryBroker
-    from syntasks.instrumentation import SynTasksInstrumentor
-
-    broker = InMemoryBroker()
-
-    @broker.task
-    async def add(x, y):
-        return x + y
-
-    async def main():
-        SynTasksInstrumentor().instrument()
-        await broker.startup()
-        await my_task.kiq(1, 2)
-        await broker.shutdown()
-
-    if __name__ == "__main__":
-        asyncio.run(main())
-
-API
----
-"""
+"""OpenTelemetry instrumentation for SynTasks applications."""
 
 import logging
 from collections.abc import Callable, Collection

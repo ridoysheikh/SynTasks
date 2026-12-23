@@ -1,17 +1,4 @@
-"""
-One worker process: fetch, run, and take part in cluster roles.
-
-Besides running tasks, every worker process:
-
-* registers in the node registry and sends heartbeats;
-* listens to the control bus (pause, cancel, wake-ups);
-* keeps its in-flight messages and slots alive;
-* competes for the leased roles: the **dispatcher** (delayed messages and
-  schedules) and the **janitor** (cleanup), so exactly one process in the
-  cluster does each at a time;
-* hosts channel handlers;
-* watches its memory and its event loop.
-"""
+"""One worker process: fetch, run, and take part in cluster roles."""
 
 import asyncio
 import contextlib

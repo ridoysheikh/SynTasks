@@ -1,19 +1,4 @@
-"""
-Conversion between Python objects and plain, JSON-compatible data.
-
-SynTasks sends task arguments, results and schedules over the wire as
-plain data (dicts, lists, strings, numbers, booleans and None). This
-module does both directions without third-party libraries:
-
-* :func:`to_jsonable` turns rich Python values (dataclasses, enums,
-  datetimes, UUIDs, ...) into plain data.
-* :func:`convert` turns plain data back into the type a function
-  annotation asks for.
-
-Objects that follow the pydantic v2 protocol (``model_dump`` /
-``model_validate``) are supported through duck typing, so user code can
-keep using such models without SynTasks depending on them.
-"""
+"""Conversion between Python objects and plain, JSON-compatible data."""
 
 import dataclasses
 import datetime as dt

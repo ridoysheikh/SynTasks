@@ -1,13 +1,4 @@
-"""
-Cluster agreement: every machine enforces the same limits.
-
-On startup each worker publishes a manifest: the effective options of every
-task declared in its code, its declared queues and its ``[scheduler]``
-settings, with ``[app] revision``. A worker whose revision is older than the
-stored one (an old deploy restarting late) adopts the stored numbers for the
-tasks and queues it also has, so machines never enforce different global
-limits. Without revisions the last writer wins.
-"""
+"""Cluster agreement: every machine enforces the same limits."""
 
 import dataclasses
 import json

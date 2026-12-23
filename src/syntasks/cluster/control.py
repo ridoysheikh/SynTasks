@@ -1,10 +1,4 @@
-"""
-Control bus: low-volume cluster events over Redis pub/sub.
-
-Events are hints (wake the dispatcher, cancel a task, drain a node).
-Pub/sub can lose messages during reconnects, so every consumer also
-re-checks state periodically; nothing depends on an event arriving.
-"""
+"""Control bus: low-volume cluster events over Redis pub/sub."""
 
 import asyncio
 import json

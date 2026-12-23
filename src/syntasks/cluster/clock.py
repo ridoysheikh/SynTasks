@@ -1,11 +1,4 @@
-"""
-Cluster clock: Redis server time.
-
-With tens of machines, local clocks drift. Every due time, lease and
-expiry is compared with Redis ``TIME``. Lua scripts read it directly;
-Python code uses :class:`ClusterClock`, which keeps the offset between
-local and server time.
-"""
+"""Cluster clock: Redis server time."""
 
 import time
 from collections.abc import Iterator

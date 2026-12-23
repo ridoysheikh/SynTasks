@@ -1,11 +1,4 @@
-"""
-Distributed semaphore: "at most N at once" across all machines.
-
-Holders live in a sorted set scored by lease expiry, so slots of a
-crashed holder free themselves; the janitor frees slots of dead nodes
-sooner. Releasing a slot pushes to a wake list, so waiters block on
-``BLPOP`` instead of polling.
-"""
+"""Distributed semaphore: "at most N at once" across all machines."""
 
 from syntasks.cluster.keys import Keys
 from syntasks.cluster.scripts import Script

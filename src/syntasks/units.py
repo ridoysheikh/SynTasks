@@ -1,11 +1,4 @@
-"""
-Human-friendly units used by the config file and task options.
-
-* durations: ``250ms``, ``30s``, ``5m``, ``1h30m``, ``2d``, numbers (seconds),
-  ``timedelta``;
-* sizes: ``512``, ``64KiB``, ``10MB``, ``2GiB``;
-* rates: ``100/s``, ``5/m``, ``1000/h``, ``10/30s``.
-"""
+"""Human-friendly units used by the config file and task options."""
 
 import datetime as dt
 import re

@@ -1,13 +1,4 @@
-"""
-Calendar rules against a brute-force oracle.
-
-The oracle walks every quarter hour of two years in UTC, converts each instant
-to local time, and lists the instants a rule must fire at: for each matching
-local date and target time, the first instant whose local wall time on that
-date is at or after the target. That is "fires at the first valid instant" in
-a DST gap and "fires once, at the first occurrence" in a DST overlap. All
-targets and all DST jumps in these zones fall on quarter hours.
-"""
+"""Calendar rules against a brute-force walk of two years in UTC."""
 
 import datetime as dt
 from collections.abc import Callable

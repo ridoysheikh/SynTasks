@@ -1,27 +1,4 @@
-"""
-What happens when a task finishes: callbacks, fan-in and batches.
-
-* ``on_success`` / ``on_failure`` (or ``.then()`` / ``.catch()`` per send) send
-  a callback task with a :class:`TaskOutcome` after the final attempt.
-* ``group.then(task)`` sends ``task`` once with a :class:`GroupOutcome` after
-  the last member of a group finishes, on any machine.
-* :class:`Batch` is a named, persistent group (a campaign): pause, resume,
-  cancel, progress, and ``then`` with a :class:`BatchOutcome`.
-
-Callbacks are sent exactly once: their task id comes from the parent's and
-the send is deduplicated by a one-time key.
-
-Keys (under ``syntasks:{<app>}:``):
-
-==============================  ===============================================
-``res:grp:<id>:bar``            HASH: total, ok, failed, then, fired (fan-in)
-``res:grp:<id>:seen``           SET of finished member task ids
-``batch:<id>``                  HASH: state, owner, total, sent, done, failed,
-                                cancelled, sealed, then, fired, created
-``batch:<id>:seen``             SET of finished member task ids
-``batch:<id>:parked``           LIST of members taken while paused
-==============================  ===============================================
-"""
+"""What happens when a task finishes: callbacks, fan-in and batches."""
 
 from __future__ import annotations
 

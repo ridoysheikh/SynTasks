@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
-# Cut a SynTasks release from this machine: check, test, build into dist/,
-# tag the commit and publish the files as a GitHub release. GitHub only hosts
-# the result; nothing is built there.
-#
-# Write the "## [X.Y.Z]" section of CHANGELOG.md and commit it first. The script
-# sets the version in the code, points the install links in the docs at the new
-# release and commits both. If X.Y.Z is the highest stable version it is also
-# marked "Latest" and the `latest` git tag moves to it, so this always installs
-# the newest: .../releases/latest/download/syntasks.tar.gz
+# Cut a SynTasks release from this machine; see docs/development/releasing.md.
 #
 #   scripts/release.sh 0.1.0                # tests, build, tag, publish
 #   scripts/release.sh 0.2.0-rc.1           # a prerelease

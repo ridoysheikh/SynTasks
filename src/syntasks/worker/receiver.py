@@ -1,17 +1,4 @@
-"""
-The worker's message handler for SynTasks apps.
-
-On top of the generic :class:`~syntasks.receiver.Receiver` it adds:
-
-* routing fixes (a gated task found in a shared stream is moved to its
-  own stream) and unknown-task handling;
-* per-key concurrency (parking);
-* time limits: soft timeout → hard timeout (cancel) → grace → abandon
-  and recycle the process, or kill the child for isolated runs;
-* process isolation with memory limits;
-* native retries with backoff, dead letters, per-task result TTL;
-* cancellation on request, log capture, schedule info injection.
-"""
+"""The worker's message handler for SynTasks apps."""
 
 import asyncio
 import contextlib

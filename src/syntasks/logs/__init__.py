@@ -1,15 +1,4 @@
-"""
-Opt-in log capture per task.
-
-Tasks with ``capture_logs = true`` have every log record emitted while
-they run (also from sub-coroutines and sync code in threads) stored in a
-Redis stream ``syntasks:{<app>}:log:<task_id>``, bounded in lines and
-record size and kept for ``logging.capture_retention``. Other tasks pay
-one context-variable lookup per log record.
-
-Read or follow them with ``app.logs.read(task_id, follow=True)`` or
-``syntasks logs <task_id> -f``.
-"""
+"""Opt-in log capture per task."""
 
 import asyncio
 import contextlib

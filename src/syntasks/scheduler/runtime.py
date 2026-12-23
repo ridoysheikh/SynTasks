@@ -1,20 +1,4 @@
-"""
-Runtime schedules: copies of a template schedule, created by your app's users.
-
-A schedule declared with ``runtime=...`` is a *template*. At runtime the app
-creates copies of it, each with its own timing, arguments, owner, tags and a
-little metadata, stored in Redis. They replace a database table plus CRUD for
-"post this at 9:00", "send this campaign on Monday"::
-
-    @app.schedule(runtime=Runtime(max_per_owner=500, max_ttl="400d"),
-                  timeout="30s", retries=3, max_tasks=200)
-    async def publish_post(account_id: str, text: str) -> None: ...
-
-    await publish_post.schedule(at="2026-12-01T09:00+06:00",
-                                kwargs={"account_id": "a", "text": "Hello"},
-                                owner="user:42", tags=["campaign:spring"])
-    page = await publish_post.schedules.list(owner="user:42")
-"""
+"""Runtime schedules: copies of a template, created by your app's users."""
 
 from __future__ import annotations
 

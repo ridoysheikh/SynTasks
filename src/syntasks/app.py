@@ -1,20 +1,4 @@
-"""
-The SynTasks app object.
-
-One object holds the config, Redis, queues, results, schedules and
-channels of an application.
-
-Example::
-
-    from syntasks import SynTasks
-
-    app = SynTasks(timeout="5m", retries=0, max_tasks=None)  # + syntasks.toml
-
-    @app.task(timeout="30s", retries=3, max_tasks=20)
-    async def charge(customer_id: str, cents: int) -> None: ...
-
-Run workers with ``syntasks run``.
-"""
+"""The SynTasks app object."""
 
 import asyncio
 import os

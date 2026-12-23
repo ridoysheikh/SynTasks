@@ -1,12 +1,4 @@
-"""
-Leases: exclusive ownership with expiry.
-
-A lease is a Redis key holding ``<owner>:<token>`` with a TTL. The owner
-renews it before it expires; if the owner dies, the key expires and
-another node can take over. ``token`` comes from a counter that only
-grows (a fencing token), so state written by an owner can carry the
-token and scripts can reject writes from a stale owner.
-"""
+"""Leases: exclusive ownership with expiry."""
 
 import asyncio
 import contextlib

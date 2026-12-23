@@ -1,12 +1,4 @@
-"""
-Built-in Redis support, implemented with the standard library only.
-
-* :class:`Redis` - async client (pool, pipelines, pub/sub, TLS, Sentinel).
-* :class:`RedisStreamBroker` - reliable broker with acknowledgements.
-* :class:`RedisListBroker` - simple, fast broker on a list.
-* :class:`RedisPubSubBroker` - broadcast broker.
-* :class:`RedisResultBackend` - results and progress.
-"""
+"""Built-in Redis support, implemented with the standard library only."""
 
 from syntasks.redis.broker import (
     BaseRedisBroker,

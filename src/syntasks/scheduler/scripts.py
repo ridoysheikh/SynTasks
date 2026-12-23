@@ -1,27 +1,4 @@
-"""
-Lua scripts of the scheduler.
-
-Keys (under ``syntasks:{<app>}:sched:``):
-
-=====================  ========================================================
-``def:<id>``           HASH: spec JSON + runtime state
-``due:<shard>``        ZSET: id → next dispatch time (active schedules only)
-``expiry``             ZSET: id → expiry time (dynamic schedules with a TTL)
-``seq``                STRING: creation counter (index scores, in creation order)
-``ids``                ZSET: id → creation number (listing)
-``dynamic``            SET: ids of runtime schedules (quota)
-``by-task:<task>``     ZSET: id → creation number, per task (template)
-``owner:<owner>``      ZSET: id → creation number, per owner (runtime schedules)
-``tag:<tag>``          ZSET: id → creation number, per tag (runtime schedules)
-``templates``          SET: tasks that have runtime schedules
-``finished``           ZSET: id → delete time, finished runtime schedules kept a while
-``static``             HASH: id → fingerprint of declared schedules
-``static:meta``        HASH: revision, fingerprint, synced_at, synced_by
-``runs:<id>``          LIST: recent runs (JSON), newest first
-=====================  ========================================================
-
-No key here has a Redis TTL; expiry of runtime schedules is logical.
-"""
+"""Lua scripts of the scheduler; keys: docs/development/internals.md."""
 
 from syntasks.cluster.scripts import Script
 from syntasks.queues.scripts import _HELPERS

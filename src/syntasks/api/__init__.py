@@ -1,8 +1,4 @@
-"""
-Run a receiver programmatically, for generic brokers.
-
-SynTasks apps use ``await app.run_worker(stop_event)`` instead.
-"""
+"""Run a receiver programmatically, for generic brokers."""
 
 from syntasks.api.receiver import run_receiver_task
 

@@ -1,24 +1,4 @@
-"""
-Watch: one connection's view of many feeds, with groups and runtime changes.
-
-A web server opens one :class:`Watch` per user connection (a websocket, say)
-and the user subscribes and unsubscribes *groups* of channels while connected::
-
-    async with app.feeds.watch("user:42") as watch:
-        await watch.subscribe("watchlist", ["quote:AAPL", "quote:MSFT"])
-        await watch.subscribe("header", ["quote:AAPL"])
-        async for update in watch:          # one merged, conflated stream
-            await websocket.send_json(update.to_dict())
-
-Groups are saved per identity, so a new tab can ask for ``restore()``. A
-channel held by two groups stays subscribed until both drop it. The data
-frames of a feed are snapshots, so a slow reader gets the newest one per
-channel instead of a growing backlog.
-
-:meth:`Watch.handle` runs the same operations from a JSON request
-(``subscribe``, ``unsubscribe``, ``list``, ``restore``), so a websocket
-endpoint only has to pass messages through.
-"""
+"""Watch: one connection's view of many feeds, with groups and runtime changes."""
 
 from __future__ import annotations
 

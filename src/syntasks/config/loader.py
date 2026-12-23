@@ -1,14 +1,4 @@
-"""
-Loading and validating the configuration.
-
-Lookup: explicit path → ``$SYNTASKS_CONFIG`` → ``./syntasks.toml`` →
-``[tool.syntasks]`` in ``./pyproject.toml`` → built-in defaults.
-
-Precedence (low → high): defaults → file → profile → environment
-(``SYNTASKS__WORKER__PROCESSES=4``) → explicit overrides (CLI flags).
-Strings may reference environment variables: ``"${REDIS_URL}"``,
-``"${REDIS_URL:-redis://localhost}"``.
-"""
+"""Loading and validating the configuration."""
 
 import dataclasses
 import difflib

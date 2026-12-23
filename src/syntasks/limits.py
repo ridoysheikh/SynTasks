@@ -1,8 +1,4 @@
-"""
-Bounded JSON: every payload that crosses the network has a size limit.
-
-Used for task messages, schedule arguments and channel messages.
-"""
+"""Bounded JSON: every payload that crosses the network has a size limit."""
 
 import json
 import math

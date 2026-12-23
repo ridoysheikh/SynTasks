@@ -1,11 +1,4 @@
-"""
-Task options: layers set in code, resolved along the module chain.
-
-Every task sits in a chain ``SynTasks(...) → Module(...) → ... → @task(...)``.
-Each link is an :class:`OptionLayer`; the nearest link that sets an option
-wins. ``timeout``, ``retries`` and ``max_tasks`` are required: some link must
-set them (``None`` is an explicit "unbounded").
-"""
+"""Task options: layers set in code, resolved along the module chain."""
 
 import dataclasses
 import difflib

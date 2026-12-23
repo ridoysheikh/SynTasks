@@ -1,20 +1,4 @@
-"""
-When a schedule fires.
-
-* :func:`every` - fixed interval with millisecond resolution, aligned to an
-  anchor (default: the Unix epoch, so ``every("10s")`` fires at :00, :10,
-  :20 … on every machine and after every restart); with ``weekday=`` /
-  ``between=`` only on those days and in that daily window;
-* :func:`cron` - cron expression, 5 fields or 6 with seconds, in a time zone
-  (with the Quartz extras ``L`` and ``#``);
-* :func:`calendar` - weekdays, nth weekdays, days of the month, months and
-  times of day (see :mod:`syntasks.scheduler.calendar`);
-* :func:`at` - once, at a given time;
-* :func:`after` - once, after a delay from creation.
-
-These functions build *declarations* used with ``@app.schedule(...)``; they
-also accept the run options (``id``, ``args``, ``kwargs``, policies).
-"""
+"""When a schedule fires."""
 
 import datetime as dt
 from abc import ABC, abstractmethod
@@ -331,7 +315,7 @@ def calendar(
     ``calendar(weekday="sun", at="09:00")``, ``calendar(weekday="mon",
     nth=1, at="09:00")`` (first Monday), ``calendar(day=-1, at="23:00")``
     (last day of the month), ``calendar(month="dec", day=25, at="08:00")``.
-    Every filter given must match. See :mod:`syntasks.scheduler.calendar`.
+    Every filter given must match.
 
     :param at: time or times of day, ``"HH:MM[:SS]"``.
     :param month: months (names, ``"jan-mar"``, 1-12).

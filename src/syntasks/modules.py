@@ -1,22 +1,4 @@
-"""
-Modules: groups of tasks, schedules, channels and queues with shared options.
-
-A big app is split into modules, like routers in a web framework::
-
-    # billing/payments.py
-    module = Module("billing.payments", timeout="30s", retries=3, max_tasks=50)
-
-    @module.task(timeout="2m")
-    async def charge(customer_id: str, cents: int) -> None: ...
-
-    # app.py
-    app = SynTasks(timeout="5m", retries=0, max_tasks=None)
-    app.extends(payments.module)
-
-Options set on a module are defaults for everything declared in it and in
-the modules it extends; the nearest link wins. :class:`~syntasks.SynTasks`
-is the root module.
-"""
+"""Modules: groups of tasks, schedules, channels and queues with shared options."""
 
 import importlib
 from collections.abc import Callable
@@ -330,8 +312,6 @@ class Declarations:
     ) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         """
         Declare a feed: one shared data source per kind.
-
-        See :mod:`syntasks.channels.feeds`.
 
         With ``every`` the function is ``async def fetch(key)`` and is called
         for every watched key each interval (return None for "nothing new").

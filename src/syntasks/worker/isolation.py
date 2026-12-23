@@ -1,12 +1,4 @@
-"""
-Process isolation: run one task call in a child process.
-
-The only way to hard-kill a run (``SIGTERM`` at the timeout, ``SIGKILL``
-after the grace period) and to cap one run's memory (``RLIMIT_AS`` in the
-child plus RSS checks from the parent). Arguments, return values and
-exceptions cross the process boundary with pickle, and the task function
-must be importable (a module-level function).
-"""
+"""Process isolation: run one task call in a child process."""
 
 import asyncio
 import contextlib

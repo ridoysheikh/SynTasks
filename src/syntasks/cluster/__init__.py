@@ -1,16 +1,4 @@
-"""
-Cluster foundation: the Redis primitives every distributed feature uses.
-
-* :class:`Keys` - key naming under ``syntasks:{<app>}:``;
-* :class:`Script` - atomic Lua scripts on Redis server time;
-* :class:`ClusterClock` - Redis time on the Python side;
-* :class:`Lease` / :class:`LeasedRole` - single owner with takeover;
-* :class:`DistributedSemaphore` - "at most N at once" cluster-wide;
-* :class:`RateLimiter` - "N per period" cluster-wide;
-* :class:`NodeRegistry` - live worker processes;
-* :class:`ControlBus` - cluster events;
-* :class:`Janitor` - cleanup of dead nodes and expired state.
-"""
+"""Cluster foundation: the Redis primitives every distributed feature uses."""
 
 from syntasks.cluster.clock import ClusterClock, frozen_time
 from syntasks.cluster.control import ControlBus

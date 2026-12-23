@@ -1,9 +1,4 @@
-"""
-Janitor: periodic cleanup, run by one node at a time (leased role).
-
-Removes dead nodes and frees what they held, then runs cleanup hooks
-registered by the subsystems (expired schedules, idle channels, ...).
-"""
+"""Janitor: periodic cleanup, run by one node at a time (leased role)."""
 
 import asyncio
 import logging

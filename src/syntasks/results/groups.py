@@ -1,18 +1,4 @@
-"""
-Task groups: wait for many tasks together.
-
-Send many tasks, then wait for all, the first N, or each as it finishes,
-with one blocking read instead of polling every result.
-
-Example::
-
-    group = app.group()
-    for n in range(100):
-        await group.kiq(square, n)
-    results = await group.wait(timeout=30)
-    async for handle, result in group.as_completed():
-        ...
-"""
+"""Task groups: wait for many tasks together."""
 
 import asyncio
 import uuid

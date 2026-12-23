@@ -1,4 +1,4 @@
-"""Lua scripts of the queue engine (see engine.py for the key layout)."""
+"""Lua scripts of the queue engine; keys: docs/development/internals.md."""
 
 from syntasks.cluster.scripts import Script
 from syntasks.cluster.semaphore import WAKE_KEEP

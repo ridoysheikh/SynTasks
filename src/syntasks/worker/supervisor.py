@@ -1,18 +1,4 @@
-"""
-``syntasks run``: start and supervise worker processes.
-
-The supervisor (the process you start) only reads the config, starts
-``worker.processes`` children and restarts them when they exit:
-
-* exit code 0 (``max_tasks_per_process`` reached) or 75 (memory soft
-  limit, a stuck task, a blocked loop): restarted at once;
-* any other exit: restarted with a short backoff, counted towards
-  ``worker.max_restarts``.
-
-SIGINT/SIGTERM stop everything gracefully (running tasks get
-``worker.shutdown_grace``); SIGHUP restarts all children (e.g. after a
-deploy); ``--reload`` restarts them when files change.
-"""
+"""``syntasks run``: start and supervise worker processes."""
 
 import asyncio
 import contextlib

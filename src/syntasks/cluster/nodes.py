@@ -1,10 +1,4 @@
-"""
-Node registry: which worker processes are alive.
-
-Every worker process registers itself and sends a heartbeat. A node that
-misses heartbeats for ``dead_after`` is dead: the janitor removes it and
-frees what it held (semaphore slots, channel handlers).
-"""
+"""Node registry: which worker processes are alive."""
 
 import json
 import os

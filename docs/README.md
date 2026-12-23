@@ -100,6 +100,7 @@ question and stays short. Find what you want to do below and follow the link.
 
 | …do this | Read |
 | --- | --- |
+| know how it works inside, and its Redis keys | [Internals](development/internals.md) |
 | run the tests | [Testing](development/testing.md) |
 | cut a release | [Releasing](development/releasing.md) |
 

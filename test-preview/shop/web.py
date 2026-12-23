@@ -1,15 +1,4 @@
-"""
-The shop's web server: FastAPI in front of the same app the workers run.
-
-    uvicorn shop.web:api --port 8001
-    WEB_NAME=web2 uvicorn shop.web:api --port 8002      # optional: a second one
-
-A web server never runs tasks. It sends them with `.kiq()` / `.call()`, reads
-results and events, schedules runtime copies, and keeps the sockets of users;
-the workers (`syntasks run`, one or several machines) do the work. One web
-server is enough; more than one all serve the same app on the same Redis.
-Open http://127.0.0.1:8001/ for a page that drives every endpoint.
-"""
+"""The shop's web server: sends work to the workers and never runs tasks itself."""
 
 import asyncio
 import dataclasses

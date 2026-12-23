@@ -1,34 +1,4 @@
-"""
-Queue engine: named queues, priorities and limits on Redis streams.
-
-Key layout (under ``syntasks:{<app>}:``):
-
-==================================  ==============================================
-``q:index``                           SET of queue names
-``q:<queue>:p<N>``                    STREAM per priority level (0 = highest)
-``q:<queue>:t:<task>``                STREAM of one task that is gated (cluster
-                                      concurrency, per-machine concurrency, rate limit)
-                                      or routed by tags
-``q:<queue>:streams``                 SET of the queue's stream keys
-``q:<queue>:delayed``                 ZSET of delayed messages, scored by due time
-``q:<queue>:dlq``                     STREAM of dead letters
-``q:<queue>:meta``                    HASH (``paused``)
-``q:uniq:<hash>``                     dedupe key for ``unique_for``
-``q:park:<task>:<key>``               LIST of messages waiting for a per-key slot
-``q:<queue>:fair:<task>``             LIST: rotation of keys with waiting messages
-``q:<queue>:fair:<task>:active``      SET of those keys
-``q:<queue>:fair:<task>:k:<key>``     LIST of one key's waiting messages (fair)
-``q:deb:<task>:<key>``                the waiting debounced message of a key
-``q:throttle:<task>:<key>``           first task id of a key's throttle window
-``lim:rate:key:<task>:<key>``         per-key rate limit state
-``lim:sem:task:<task>``               cluster concurrency slots of a task
-``lim:wake:task:<task>``              wake list of a gated task (kick / slot release)
-==================================  ==============================================
-
-All streams use one consumer group, ``workers``; each worker process is a
-consumer named by its node id. Processed entries are acknowledged and
-deleted, so a stream's length is its backlog.
-"""
+"""Queue engine: named queues, priorities and limits on Redis streams."""
 
 import asyncio
 import contextlib

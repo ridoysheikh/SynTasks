@@ -1,41 +1,4 @@
-"""
-Feeds: one shared data source per kind, running only while somebody watches.
-
-A feed is a function. Two shapes cover most uses::
-
-    # Polled: called for every watched key, every 2 seconds.
-    @app.feed("quote", every="2s")
-    async def quote(key: str) -> dict:
-        return await vendor.get_quote(key)          # None = nothing new
-
-    # Streamed: one upstream connection for the whole kind.
-    @app.feed("market")
-    async def market(feed: Feed) -> None:
-        async with vendor.connect() as socket:
-            ...
-            added, removed = await feed.changes()   # keys to (un)subscribe
-            await feed.publish("AAPL", {"price": 123.4})
-
-SynTasks runs it once for the whole cluster (a channel handler, so it moves
-to another machine if its own dies), only while keys are watched, and
-``linger`` after the last watcher leaves. The last value of each key is kept,
-and the feed's health (``live`` / ``degraded``) reaches every watcher.
-Users watch through :class:`~syntasks.channels.watch.Watch`, which keeps
-their groups and subscribes and unsubscribes at runtime.
-
-Keys (under the app namespace):
-
-==================================  ==============================================
-``feed:<kind>:<shard>:watched``     ZSET key → expiry; a watcher refreshes it
-                                    every ``linger / 3`` (the feed's demand)
-``feed:<kind>:last:<key>``          the last snapshot, kept ``keep_last``
-``feed:<kind>:state``               HASH shard → ``live`` / ``degraded`` / ...
-``watch:<identity>``                HASH group → saved channels
-==================================  ==============================================
-
-The data of ``kind:key`` flows on the ordinary channel of that name, so one
-Redis read per process serves every watcher there.
-"""
+"""Feeds: one shared data source per kind, running only while somebody watches."""
 
 from __future__ import annotations
 

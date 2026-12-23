@@ -1,24 +1,4 @@
-"""
-Task events: a task's lifecycle and streamed output, pushed to clients.
-
-With ``events=True`` a task publishes to the channel ``task:<id>``:
-``queued``, ``started``, ``progress``, ``emit`` (from :class:`Emit`),
-``retrying`` and one of ``succeeded`` / ``failed`` / ``cancelled``. Clients
-follow it with ``task.events()``; a late subscriber replays what the
-channel still keeps. Tasks without ``events`` publish nothing.
-
-Example::
-
-    @app.task(events=True)
-    async def generate(prompt: str, emit: Annotated[Emit, Depends()]) -> str:
-        async for token in model.stream(prompt):
-            await emit(token)
-        return "done"
-
-    task = await generate.kiq("hello")
-    async for event in task.events():
-        print(event.kind, event.data)
-"""
+"""Task events: a task's lifecycle and streamed output, pushed to clients."""
 
 from __future__ import annotations
 

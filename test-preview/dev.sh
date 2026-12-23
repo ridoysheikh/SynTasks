@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Run the SynTasks preview locally: every service in its own terminal tab.
-# Redis (a throwaway one on :55460), two workers ("machines") and one web server,
-# so you watch each one's real log live, and a tab that stops comes back on Enter.
+# Run the preview locally, each service in its own terminal tab; see README.md.
 #
 #   ./dev.sh [start] [name…]   start the services (all, when none named), each in its own tab
 #   ./dev.sh stop [name…]      stop them (all, when none named)
@@ -12,9 +10,6 @@
 #   ./dev.sh run <name>        one service in this terminal (what each tab runs)
 #
 # Services: redis worker1 worker2 web
-# No desktop (or DEV_TERM=bg): they run in the background; watch them with ./dev.sh logs.
-# WEB_PORT (8001) and REDIS_PORT (55460, must match syntasks.toml) change the ports.
-# If something already listens on the Redis port, that Redis is used and never stopped here.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

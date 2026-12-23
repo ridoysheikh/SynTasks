@@ -1,22 +1,4 @@
-"""
-Calendar rules: "09:00 every Sunday", "first Monday of the month", ...
-
-A rule is a date filter plus times of day, in a time zone::
-
-    calendar_rule(weekday="sun", at="09:00")                 # every Sunday
-    calendar_rule(weekday="mon", nth=1, at="09:00")          # first Monday
-    calendar_rule(weekday="fri", nth=-1, at="17:30")         # last Friday
-    calendar_rule(day=-1, at="23:00")                        # last day of month
-    calendar_rule(weekday="mon-fri", at=["09:00", "13:00"])  # weekdays, twice
-    calendar_rule(month="dec", day=25, at="08:00")           # yearly
-    calendar_rule(week=2, weekday="tue", at="10:00")         # every 2nd Tuesday
-    windowed_every(900_000, weekday="mon-fri", between=("09:00", "18:00"))
-
-Every filter that is given must match (unlike cron, where day-of-month and
-day-of-week are "either"). Times are wall-clock times in ``tz``: a time
-skipped by a DST jump fires at the first valid instant after it; a time
-repeated when clocks go back fires once, at its first occurrence.
-"""
+"""Calendar rules: "09:00 every Sunday", "first Monday of the month", ..."""
 
 import datetime as dt
 import itertools
@@ -394,7 +376,7 @@ def calendar_rule(*, at: Any = "00:00", **filters: Any) -> CalendarRule:
 
     :param at: time or times of day, ``"HH:MM[:SS]"`` (default midnight).
     :param filters: ``month``, ``day``, ``weekday``, ``nth``, ``week``,
-        ``anchor``, ``exclude``, ``tz`` (see the module docs).
+        ``anchor``, ``exclude``, ``tz`` (see ``recurrence.calendar``).
     :raises ValueError: if a value is invalid or the rule never fires.
     :return: rule.
     """

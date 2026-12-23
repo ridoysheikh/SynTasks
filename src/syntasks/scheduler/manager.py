@@ -1,20 +1,4 @@
-"""
-Schedules of an app (``app.schedules``).
-
-* **Static** schedules are declared in code (``@app.task(schedule=...)``) or
-  in config (``[schedules.<id>]``). Every worker syncs them into Redis on
-  start: new ones are added, changed ones updated (runtime state such as
-  ``paused`` or ``runs`` is kept), removed ones deleted. ``[app] revision``
-  stops an old deploy from undoing a newer one.
-* **Dynamic** schedules are created at runtime with full CRUD, and can end
-  by ``ttl`` / ``expires_at`` / ``end_at`` / ``max_runs``.
-
-Dispatching: one worker holds the dispatcher lease (per shard). It claims
-due schedules atomically, computes the next fire times, and commits the
-task messages and the new due time in one script, so every fire is
-enqueued exactly once even when dispatchers crash or race. From there a
-fire is a normal task: one free worker runs it.
-"""
+"""Schedules of an app (``app.schedules``)."""
 
 from __future__ import annotations
 

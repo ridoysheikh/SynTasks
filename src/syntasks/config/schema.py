@@ -1,10 +1,4 @@
-"""
-Configuration schema.
-
-Every setting is a dataclass field. Field metadata says how to parse it
-(``unit``: duration / size / rate), its scope (``node``: this machine,
-``cluster``: the same for every machine) and a short ``doc``.
-"""
+"""Configuration schema."""
 
 from dataclasses import dataclass, field
 from typing import Any, Literal

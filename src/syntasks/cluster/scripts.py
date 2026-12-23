@@ -1,14 +1,4 @@
-"""
-Lua scripts run atomically inside Redis.
-
-Every script gets a small prelude with ``now_ms()``, which returns Redis
-server time in milliseconds. All cluster-wide decisions use that clock,
-so machines with drifting clocks still agree.
-
-``ARGV[1]`` is reserved for a forced "now" used by tests (see
-:func:`syntasks.cluster.clock.frozen_time`); script arguments start at
-``ARGV[2]``.
-"""
+"""Lua scripts run atomically inside Redis, on Redis time."""
 
 import hashlib
 from collections.abc import Sequence
@@ -21,6 +11,7 @@ from syntasks.redis.protocol import EncodableT
 
 __all__ = ["Script"]
 
+# ARGV[1] is a forced "now" for tests, so script arguments start at ARGV[2].
 _PRELUDE = """
 local function now_ms()
   local forced = ARGV[1]

@@ -1,16 +1,4 @@
-"""
-Cron expressions (standard library only).
-
-Five fields ``minute hour day-of-month month day-of-week``, or six with a
-leading ``second`` field. Each field accepts ``*``, numbers, ranges
-(``1-5``), steps (``*/15``, ``1-30/2``, ``5/10``), lists (``1,15,30``), month
-names (``jan``-``dec``) and weekday names (``sun``-``sat``; ``0`` and ``7``
-both mean Sunday). The macros ``@yearly``, ``@annually``, ``@monthly``,
-``@weekly``, ``@daily``, ``@midnight`` and ``@hourly`` are expanded.
-
-As in Vixie cron, when both day-of-month and day-of-week are restricted,
-a date matches if *either* of them matches.
-"""
+"""Cron expressions (standard library only)."""
 
 import datetime as dt
 from bisect import bisect_right
