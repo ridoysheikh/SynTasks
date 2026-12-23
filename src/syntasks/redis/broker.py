@@ -12,13 +12,12 @@ from syntasks.abc.broker import AsyncBroker
 from syntasks.acks import AckableMessage
 from syntasks.message import BrokerMessage
 from syntasks.redis.client import Redis
-from syntasks.redis.errors import RedisConnectionError, RedisError, RedisTimeoutError
+from syntasks.redis.errors import RETRYABLE_ERRORS, RedisError
 from syntasks.redis.pool import DEFAULT_MAX_CONNECTIONS
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_URL = "redis://localhost:6379"
-_RETRYABLE = (RedisConnectionError, RedisTimeoutError, OSError)
 _MAX_BACKOFF = 5.0
 
 # Moves due delayed messages to the queue, atomically.
@@ -238,7 +237,7 @@ class RedisListBroker(_DelayedMixin):
             try:
                 await self.move_due_messages()
                 reply = await self.redis.brpop(self.queue_name, self.poll_timeout)
-            except _RETRYABLE as exc:
+            except RETRYABLE_ERRORS as exc:
                 await self._backoff(attempt, exc)
                 attempt += 1
                 continue
@@ -438,7 +437,7 @@ class RedisStreamBroker(_DelayedMixin):
                         count=self.xread_count,
                         block=self.xread_block,
                     )
-            except _RETRYABLE as exc:
+            except RETRYABLE_ERRORS as exc:
                 self._group_ready = False
                 await self._backoff(attempt, exc)
                 attempt += 1
@@ -499,7 +498,7 @@ class RedisPubSubBroker(BaseRedisBroker):
                 attempt = 0
                 async for message in pubsub.listen():
                     yield message.data
-            except _RETRYABLE as exc:
+            except RETRYABLE_ERRORS as exc:
                 await self._backoff(attempt, exc)
                 attempt += 1
             finally:

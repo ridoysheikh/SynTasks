@@ -1,9 +1,9 @@
 """Lua scripts of the queue engine (see engine.py for the key layout)."""
 
 from syntasks.cluster.scripts import Script
+from syntasks.cluster.semaphore import WAKE_KEEP
 
 GROUP = "workers"
-WAKE_KEEP = 16
 
 _HELPERS = """
 local function ensure_group(stream, group)

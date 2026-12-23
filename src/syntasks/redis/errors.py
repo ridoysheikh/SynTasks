@@ -13,6 +13,10 @@ class RedisTimeoutError(RedisError, TimeoutError):
     """Redis did not answer in time."""
 
 
+# Failures of the connection, not of the command: worth trying again.
+RETRYABLE_ERRORS = (RedisConnectionError, RedisTimeoutError, OSError)
+
+
 class ProtocolError(RedisError):
     """Redis sent data that doesn't follow the RESP protocol."""
 

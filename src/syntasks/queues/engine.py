@@ -52,7 +52,7 @@ from syntasks.limits import check_size
 from syntasks.message import BrokerMessage
 from syntasks.options import TaskOptions, extract_argument, key_text
 from syntasks.queues import scripts
-from syntasks.redis.errors import RedisConnectionError, RedisError, RedisTimeoutError
+from syntasks.redis.errors import RETRYABLE_ERRORS, RedisError
 
 if TYPE_CHECKING:  # pragma: no cover
     from syntasks.app import SynTasks
@@ -66,7 +66,6 @@ __all__ = [
 
 logger = logging.getLogger("syntasks.queues")
 
-_RETRYABLE = (RedisConnectionError, RedisTimeoutError, OSError)
 _PAUSE_REFRESH = 2.0
 _GATED_POLL = 1.0
 _PARK_TRANSFER_TTL_MS = 86_400_000
@@ -792,7 +791,7 @@ class QueueEngine:
                             continue
                     await self._wait(streams, bool(self.gated_tasks()))
                     self._attempt = 0
-                except _RETRYABLE as exc:
+                except RETRYABLE_ERRORS as exc:
                     await self._reset_waiters()
                     delay = min(0.1 * 2**self._attempt, 5.0)
                     self._attempt += 1
