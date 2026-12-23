@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from syntasks.scheduler.cron import MONTHS, last_day
 from syntasks.scheduler.recurrence import Recurrence
 from syntasks.units import format_duration
 
@@ -40,20 +41,6 @@ _WEEKDAY_NAMES = [
     "Friday",
     "Saturday",
     "Sunday",
-]
-_MONTHS = [
-    "jan",
-    "feb",
-    "mar",
-    "apr",
-    "may",
-    "jun",
-    "jul",
-    "aug",
-    "sep",
-    "oct",
-    "nov",
-    "dec",
 ]
 _MONTH_NAMES = [
     "January",
@@ -143,11 +130,6 @@ def _date(value: Any) -> dt.date:
         raise ValueError(f"Invalid date {value!r}; use 'YYYY-MM-DD'.") from None
 
 
-def _last_day(day: dt.date) -> int:
-    following = (day.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
-    return (following - dt.timedelta(days=1)).day
-
-
 def _hhmm(moment: dt.time) -> str:
     return moment.strftime("%H:%M:%S" if moment.second else "%H:%M")
 
@@ -206,11 +188,11 @@ class CalendarRule(Recurrence):
         if self.weekdays and day.weekday() not in self.weekdays:
             return False
         if self.days:
-            last = _last_day(day)
+            last = last_day(day)
             if not any(day.day == (d if d > 0 else last + 1 + d) for d in self.days):
                 return False
         if self.nth:
-            last = _last_day(day)
+            last = last_day(day)
             position = (day.day - 1) // 7 + 1
             from_end = -((last - day.day) // 7 + 1)
             if position not in self.nth and from_end not in self.nth:
@@ -383,7 +365,7 @@ def _build(
     **timing: Any,
 ) -> CalendarRule:
     rule = CalendarRule(
-        months=_named(month, _MONTHS, "month", 1) if month is not None else frozenset(),
+        months=_named(month, MONTHS, "month", 1) if month is not None else frozenset(),
         days=_ints(day, "day", set(range(1, 32)) | set(range(-31, 0)))
         if day is not None
         else (),

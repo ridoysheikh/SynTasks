@@ -29,26 +29,20 @@ _MACROS = {
     "@midnight": "0 0 * * *",
     "@hourly": "0 * * * *",
 }
-_MONTHS = {
-    name: i
-    for i, name in enumerate(
-        [
-            "jan",
-            "feb",
-            "mar",
-            "apr",
-            "may",
-            "jun",
-            "jul",
-            "aug",
-            "sep",
-            "oct",
-            "nov",
-            "dec",
-        ],
-        start=1,
-    )
-}
+MONTHS = [
+    "jan",
+    "feb",
+    "mar",
+    "apr",
+    "may",
+    "jun",
+    "jul",
+    "aug",
+    "sep",
+    "oct",
+    "nov",
+    "dec",
+]
 _WEEKDAYS = {
     name: i for i, name in enumerate(["sun", "mon", "tue", "wed", "thu", "fri", "sat"])
 }
@@ -66,7 +60,7 @@ _FIELDS = (
     _Field(0, 59, {}),  # minute
     _Field(0, 23, {}),  # hour
     _Field(1, 31, {}),  # day of month
-    _Field(1, 12, _MONTHS),  # month
+    _Field(1, 12, {name: i for i, name in enumerate(MONTHS, start=1)}),  # month
     _Field(0, 7, _WEEKDAYS),  # day of week (7 is Sunday too)
 )
 
@@ -111,7 +105,8 @@ def _parse_field(text: str, spec: _Field) -> frozenset[int]:
     return frozenset(values)
 
 
-def _last_day(day: dt.date) -> int:
+def last_day(day: dt.date) -> int:
+    """Number of the last day of a date's month."""
     following = (day.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
     return (following - dt.timedelta(days=1)).day
 
@@ -238,7 +233,7 @@ class CronExpression:
         return self._day_ok(moment.date())
 
     def _day_ok(self, day: dt.date) -> bool:
-        last = _last_day(day)
+        last = last_day(day)
         day_ok = day.day in self.days or (self.last_day and day.day == last)
         weekday = day.isoweekday() % 7
         weekday_ok = weekday in self.weekdays or any(
